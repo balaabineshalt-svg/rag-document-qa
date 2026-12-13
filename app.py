@@ -15,7 +15,9 @@ def load_embedder():
     return SentenceTransformer("all-MiniLM-L6-v2")
 
 embedder = load_embedder()
-client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
+api_key = st.secrets.get("GROQ_API_KEY", os.environ.get("GROQ_API_KEY", "")).strip()
+client = Groq(api_key=api_key)
+
 
 # Helper: Split long text into overlapping chunks
 def chunk_text(text, chunk_size=500, overlap=100):
